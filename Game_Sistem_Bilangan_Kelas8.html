@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misi Konversi — Sistem Bilangan | SMPN 1 Dlingo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080B14;
+  --bg-panel:#111726;
+  --bg-panel-2:#171F33;
+  --bg-raised:#1D2740;
+  --line:rgba(148,168,214,0.14);
+  --text:#EAF0FB;
+  --text-dim:#8C9AC1;
+  --text-faint:#5C6890;
+
+  --dec:#FFB454;   /* desimal - amber   */
+  --dec-bg:rgba(255,180,84,0.12);
+  --bin:#34E7C7;   /* biner   - teal    */
+  --bin-bg:rgba(52,231,199,0.12);
+  --oct:#B48CFF;   /* oktal   - violet  */
+  --oct-bg:rgba(180,140,255,0.12);
+  --hex:#FF6FA0;   /* heksa   - pink    */
+  --hex-bg:rgba(255,111,160,0.12);
+
+  --ok:#4ADE80;
+  --ok-bg:rgba(74,222,128,0.14);
+  --bad:#FB7185;
+  --bad-bg:rgba(251,113,133,0.14);
+
+  --display:'Space Grotesk', sans-serif;
+  --body:'Plus Jakarta Sans', sans-serif;
+  --mono:'JetBrains Mono', monospace;
+
+  --radius:16px;
+  --radius-sm:10px;
+  --maxw:1120px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 620px at 84% -8%, rgba(52,231,199,0.10), transparent 60%),
+    radial-gradient(900px 560px at 6% 12%, rgba(180,140,255,0.10), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+img,svg{max-width:100%; display:block;}
+a{color:inherit;}
+button{font-family:inherit;}
+:focus-visible{outline:2.5px solid #FFD780; outline-offset:3px; border-radius:6px;}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+section{padding:74px 0;}
+.eyebrow{
+  font-family:var(--mono); text-transform:uppercase; letter-spacing:.14em;
+  font-size:12.5px; color:var(--text-dim); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.eyebrow::before{content:""; width:22px; height:2px; background:currentColor; opacity:.5;}
+h1,h2,h3{font-family:var(--display); font-weight:700; margin:0 0 12px;}
+h2{font-size:clamp(24px,3.4vw,34px); letter-spacing:-0.01em;}
+h3{font-size:19px;}
+p{color:var(--text-dim); margin:0 0 14px;}
+.lede{font-size:16.5px; max-width:640px;}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky; top:0; z-index:60;
+  background:rgba(8,11,20,0.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:var(--maxw); margin:0 auto; padding:14px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none;}
+.brand-mark{
+  width:38px; height:38px; border-radius:10px; flex:none;
+  background:linear-gradient(135deg, var(--bin), var(--oct));
+  display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; color:#081018;
+}
+.brand-text{display:flex; flex-direction:column; line-height:1.2;}
+.brand-text b{font-family:var(--display); font-size:15px;}
+.brand-text span{font-size:11.5px; color:var(--text-faint);}
+
+.mainnav{display:flex; gap:2px; list-style:none; margin:0; padding:6px; background:var(--bg-panel); border:1px solid var(--line); border-radius:999px;}
+.mainnav a{
+  display:block; padding:8px 14px; font-size:13.5px; text-decoration:none; color:var(--text-dim);
+  border-radius:999px; transition:background .18s, color .18s;
+  white-space:nowrap;
+}
+.mainnav a:hover{color:var(--text); background:var(--bg-raised);}
+.school-badge{
+  font-family:var(--mono); font-size:11.5px; color:var(--text-faint);
+  border:1px solid var(--line); padding:7px 12px; border-radius:999px; white-space:nowrap;
+}
+.navbtn{display:none;}
+@media (max-width:860px){
+  .mainnav{display:none;}
+  .school-badge{display:none;}
+}
+
+/* ---------- HERO ---------- */
+.hero{padding-top:64px;}
+.hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:46px; align-items:center;}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+
+.badge-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+.pill{
+  font-family:var(--mono); font-size:11.5px; padding:5px 11px; border-radius:999px;
+  border:1px solid var(--line); color:var(--text-dim);
+}
+.hero h1{font-size:clamp(32px,4.6vw,50px); line-height:1.06; letter-spacing:-0.015em;}
+.hero h1 em{font-style:normal; background:linear-gradient(90deg, var(--bin), var(--oct) 60%, var(--hex)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.cta-row{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
+.btn{
+  font-family:var(--body); font-weight:700; font-size:14.5px; padding:13px 22px; border-radius:12px;
+  border:1px solid transparent; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  transition:transform .15s ease, filter .15s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0);}
+.btn-primary{background:linear-gradient(90deg, var(--bin), #22C7A9); color:#04140F;}
+.btn-primary:hover{filter:brightness(1.08);}
+.btn-ghost{background:var(--bg-panel); border-color:var(--line); color:var(--text);}
+.btn-ghost:hover{background:var(--bg-raised);}
+.btn-sm{padding:9px 15px; font-size:13px; border-radius:10px;}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none;}
+
+/* LED ticker (signature-adjacent hero visual) */
+.ticker-card{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:22px; position:relative; overflow:hidden;
+}
+.ticker-card::before{
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(180deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px);
+  pointer-events:none;
+}
+.ticker-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+.ticker-head span{font-family:var(--mono); font-size:11.5px; color:var(--text-faint);}
+.dot-row{display:flex; gap:6px;}
+.dot-row i{width:8px; height:8px; border-radius:50%; background:var(--text-faint); opacity:.5;}
+.led-line{display:flex; justify-content:space-between; align-items:baseline; padding:11px 4px; border-bottom:1px dashed var(--line);}
+.led-line:last-child{border-bottom:none;}
+.led-label{font-family:var(--mono); font-size:12px; color:var(--text-faint); letter-spacing:.06em;}
+.led-value{font-family:var(--mono); font-weight:600; font-size:21px; letter-spacing:.03em;}
+#tickDec .led-value{color:var(--dec);}
+#tickBin .led-value{color:var(--bin);}
+#tickOct .led-value{color:var(--oct);}
+#tickHex .led-value{color:var(--hex);}
+.ticker-caption{font-size:12px; color:var(--text-faint); margin-top:12px;}
+
+/* ---------- GENERIC PANEL/CARD ---------- */
+.panel{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:26px;
+}
+.card-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+@media (max-width:920px){.card-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.card-grid{grid-template-columns:1fr;}}
+
+.base-card{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px; border-top:3px solid var(--c);
+}
+.base-card .tag{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--c);}
+.base-card h3{margin:8px 0 6px;}
+.base-card .sym{font-family:var(--mono); font-size:12.5px; color:var(--text-faint); margin-bottom:10px;}
+.base-card p{font-size:13.5px; margin:0;}
+
+/* SMART goals */
+.goal-list{display:grid; gap:12px; margin-top:18px;}
+.goal{
+  display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:flex-start;
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:12px; padding:15px 18px;
+}
+.goal-ico{
+  width:30px; height:30px; border-radius:8px; display:grid; place-items:center; flex:none;
+  background:var(--bin-bg); color:var(--bin); font-family:var(--mono); font-weight:700; font-size:13px;
+}
+.goal p{margin:0; font-size:14.5px; color:var(--text);}
+.goal small{color:var(--text-faint); font-size:12px;}
+
+/* ---------- BYTE BOARD (signature element) ---------- */
+.byteboard{margin-top:26px;}
+.byte-switches{
+  display:grid; grid-template-columns:repeat(8,1fr); gap:10px; margin:22px 0;
+}
+.bit{
+  background:var(--bg-panel-2); border:1px solid var(--line); border-radius:12px;
+  padding:12px 6px 14px; text-align:center; cursor:pointer; user-select:none;
+  transition:background .15s, border-color .15s, transform .1s;
+}
+.bit:hover{transform:translateY(-2px);}
+.bit .place{font-family:var(--mono); font-size:11px; color:var(--text-faint); margin-bottom:8px;}
+.bit .lamp{
+  width:100%; aspect-ratio:1; border-radius:8px; background:#0C1120; border:1px solid var(--line);
+  display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:16px; color:var(--text-faint);
+  transition:all .15s;
+}
+.bit.on .lamp{background:radial-gradient(circle at 50% 35%, #7FFFE0, var(--bin) 70%); color:#04140F; box-shadow:0 0 18px rgba(52,231,199,.55); border-color:var(--bin);}
+.bit.on .place{color:var(--bin);}
+.bit .val{margin-top:8px; font-family:var(--mono); font-size:11px; color:var(--text-faint);}
+
+.readout-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+@media (max-width:700px){.readout-grid{grid-template-columns:repeat(2,1fr);}}
+.readout{
+  border-radius:12px; padding:16px; border:1px solid var(--line); background:var(--bg-panel-2);
+}
+.readout .lbl{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-faint);}
+.readout .num{font-family:var(--mono); font-weight:700; font-size:24px; margin-top:6px; word-break:break-all;}
+#roDec .num{color:var(--dec);} #roBin .num{color:var(--bin); font-size:17px;} #roOct .num{color:var(--oct);} #roHex .num{color:var(--hex);}
+
+/* ---------- CONVERTER ---------- */
+.conv-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:26px;}
+@media (max-width:880px){.conv-grid{grid-template-columns:1fr;}}
+.field-label{display:block; font-size:12.5px; font-weight:700; color:var(--text-dim); margin-bottom:8px; text-transform:uppercase; letter-spacing:.05em;}
+input[type=number]{
+  width:100%; background:var(--bg-panel-2); border:1px solid var(--line); color:var(--text);
+  font-family:var(--mono); font-size:22px; font-weight:700; padding:12px 14px; border-radius:10px;
+}
+input[type=range]{width:100%; accent-color:var(--bin); margin-top:14px;}
+.stepwrap{margin-top:18px;}
+.steps-tabs{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
+.tab{
+  font-family:var(--mono); font-size:12.5px; padding:7px 13px; border-radius:8px; cursor:pointer;
+  border:1px solid var(--line); background:var(--bg-panel-2); color:var(--text-dim);
+}
+.tab.active{color:#04140F; border-color:transparent;}
+.tab[data-base="2"].active{background:var(--bin);}
+.tab[data-base="8"].active{background:var(--oct);}
+.tab[data-base="16"].active{background:var(--hex);}
+.step-row{
+  display:grid; grid-template-columns:1fr auto auto auto; gap:10px; align-items:center;
+  font-family:var(--mono); font-size:13px; padding:9px 12px; border-bottom:1px solid var(--line);
+}
+.step-row span{color:var(--text-faint);}
+.step-row b{color:var(--text);}
+.step-result{margin-top:12px; padding:12px 14px; border-radius:10px; background:var(--bg-raised); font-family:var(--mono); font-size:13.5px;}
+
+/* ---------- LATIHAN TERBIMBING ---------- */
+.guide-item{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px 22px; margin-bottom:16px;
+}
+.guide-item .q{font-family:var(--mono); font-size:15px; margin-bottom:4px;}
+.guide-item .hint-btn{margin-top:10px;}
+.hint-box{
+  margin-top:12px; padding:12px 14px; border-radius:10px; background:var(--bg-panel-2);
+  border:1px dashed var(--line); font-size:13.5px; display:none;
+}
+.hint-box.show{display:block;}
+
+/* ---------- GAME ---------- */
+.game-shell{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius); padding:0; overflow:hidden;
+}
+.game-top{
+  display:flex; justify-content:space-between; align-items:center; padding:16px 22px;
+  border-bottom:1px solid var(--line); background:var(--bg-panel-2);
+}
+.game-stats{display:flex; gap:18px; font-family:var(--mono); font-size:13px; color:var(--text-dim);}
+.game-stats b{color:var(--text);}
+.timerbar-track{height:6px; background:var(--bg-raised);}
+.timerbar-fill{height:100%; background:linear-gradient(90deg, var(--bin), var(--oct)); width:100%; transition:width .2s linear;}
+.game-body{padding:30px 26px 26px;}
+.game-start{text-align:center; padding:36px 10px;}
+.game-question{text-align:center; margin-bottom:22px;}
+.game-question .label{font-family:var(--mono); font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.08em;}
+.game-question .value{font-family:var(--mono); font-weight:700; font-size:40px; margin:10px 0; letter-spacing:.03em;}
+.game-question .ask{font-size:14.5px; color:var(--text-dim);}
+.opt-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; max-width:560px; margin:0 auto;}
+@media (max-width:520px){.opt-grid{grid-template-columns:1fr;}}
+.opt{
+  font-family:var(--mono); font-size:16px; font-weight:600; padding:16px; border-radius:12px;
+  border:1px solid var(--line); background:var(--bg-panel-2); color:var(--text); cursor:pointer; text-align:center;
+  transition:all .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--bin); transform:translateY(-2px);}
+.opt.correct{background:var(--ok-bg); border-color:var(--ok); color:var(--ok);}
+.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+.opt:disabled{cursor:default;}
+.game-feedback{text-align:center; min-height:26px; margin-top:16px; font-weight:700; font-size:14px;}
+.game-over{text-align:center; padding:20px 10px;}
+.stars{font-size:34px; margin:14px 0; letter-spacing:6px;}
+.starcount{font-family:var(--display); font-size:46px; font-weight:700;}
+
+/* ---------- QUIZ ---------- */
+.quiz-progress-track{height:8px; background:var(--bg-panel-2); border-radius:999px; overflow:hidden; margin-bottom:26px;}
+.quiz-progress-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--oct), var(--hex)); transition:width .3s;}
+.qcard{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:14px;
+}
+.qcard .qnum{font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-bottom:6px;}
+.qcard .qtext{font-size:15.5px; font-weight:600; margin-bottom:14px;}
+.qopt{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:9px; border:1px solid var(--line); margin-bottom:8px; cursor:pointer; font-size:14px; background:var(--bg-panel-2);}
+.qopt:hover{border-color:var(--text-faint);}
+.qopt input{accent-color:var(--oct);}
+.qcard.correct{border-color:var(--ok);}
+.qcard.wrong{border-color:var(--bad);}
+.qexpl{display:none; margin-top:10px; padding:10px 12px; border-radius:9px; font-size:13px; background:var(--bg-panel-2);}
+.qcard.answered .qexpl{display:block;}
+.qcard.correct .qexpl{color:var(--ok);}
+.qcard.wrong .qexpl{color:var(--bad);}
+.quiz-result{
+  display:none; text-align:center; padding:28px; border-radius:14px; margin-top:10px;
+  background:var(--bg-panel-2); border:1px solid var(--line);
+}
+.quiz-result.show{display:block;}
+.quiz-score{font-family:var(--display); font-size:44px; font-weight:700;}
+
+/* ---------- REFLEKSI ---------- */
+.reflect-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+@media (max-width:860px){.reflect-grid{grid-template-columns:1fr;}}
+.slider-row{margin-bottom:20px;}
+.slider-row .top{display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:8px;}
+.slider-row .top b{font-family:var(--mono); color:var(--bin);}
+input[type=range].mini{accent-color:var(--oct);}
+textarea{
+  width:100%; min-height:96px; background:var(--bg-panel-2); border:1px solid var(--line); color:var(--text);
+  border-radius:10px; padding:12px 14px; font-family:var(--body); font-size:14px; resize:vertical; margin-bottom:14px;
+}
+.save-note{font-size:12px; color:var(--text-faint); margin-top:8px; display:none;}
+.save-note.show{display:block;}
+
+/* ---------- KESIMPULAN ---------- */
+.sum-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start;}
+@media (max-width:900px){.sum-grid{grid-template-columns:1fr;}}
+.sum-list{list-style:none; margin:0; padding:0; display:grid; gap:10px;}
+.sum-list li{display:flex; gap:10px; font-size:14.5px; color:var(--text);}
+.sum-list li::before{content:"›"; color:var(--bin); font-weight:700;}
+.map-card{background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px;}
+.next-card{
+  margin-top:22px; padding:18px 20px; border-radius:14px; border:1px solid var(--line);
+  background:linear-gradient(120deg, rgba(255,111,160,0.08), rgba(180,140,255,0.08));
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.next-card .t{font-size:11px; font-family:var(--mono); color:var(--text-faint); text-transform:uppercase; letter-spacing:.08em;}
+.next-card h3{margin:4px 0 2px;}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line); padding:34px 0; background:var(--bg-panel);}
+.foot-grid{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:flex-start;}
+.foot-col small{color:var(--text-faint); display:block; font-size:12px; line-height:1.7;}
+.foot-col b{color:var(--text); font-family:var(--display);}
+
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;}
+.section-divider{height:1px; background:var(--line); margin:0;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="#beranda">
+      <span class="brand-mark">01</span>
+      <span class="brand-text"><b>Misi Konversi</b><span>Sistem Bilangan · Informatika</span></span>
+    </a>
+    <ul class="mainnav">
+      <li><a href="#materi">Pahami</a></li>
+      <li><a href="#byteboard">Byte Board</a></li>
+      <li><a href="#konverter">Konverter</a></li>
+      <li><a href="#game">Misi Game</a></li>
+      <li><a href="#evaluasi">Evaluasi</a></li>
+      <li><a href="#refleksi">Refleksi</a></li>
+      <li><a href="#kesimpulan">Kesimpulan</a></li>
+    </ul>
+    <span class="school-badge">SMPN 1 Dlingo · Kelas 8</span>
+  </div>
+</header>
+
+<!-- ================= HERO / APERSEPSI ================= -->
+<section class="hero" id="beranda">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge-row">
+        <span class="pill">Informatika · Kelas 8</span>
+        <span class="pill">Tingkat Kesulitan: Sedang</span>
+        <span class="pill">Game Edukasi Interaktif</span>
+      </div>
+      <h1>Komputer cuma kenal <em>nyala</em> dan <em>mati</em>.<br>Lalu dari mana asalnya semua angka itu?</h1>
+      <p class="lede">Lampu indikator, alamat warna di layar, nomor saluran televisi — semua diam-diam berbicara dalam empat "bahasa angka": desimal, biner, oktal, dan heksadesimal. Yuk selami cara kerjanya lewat eksplorasi, konverter langsung, dan misi permainan.</p>
+      <div class="cta-row">
+        <a href="#materi" class="btn btn-primary">Mulai Eksplorasi ↓</a>
+        <a href="#game" class="btn btn-ghost">Langsung ke Misi Game</a>
+      </div>
+    </div>
+
+    <div class="ticker-card">
+      <div class="ticker-head">
+        <span>PENAMPIL.LIVE</span>
+        <div class="dot-row"><i></i><i></i><i></i></div>
+      </div>
+      <div class="led-line" id="tickDec"><span class="led-label">DESIMAL (basis 10)</span><span class="led-value">0</span></div>
+      <div class="led-line" id="tickBin"><span class="led-label">BINER (basis 2)</span><span class="led-value">00000000</span></div>
+      <div class="led-line" id="tickOct"><span class="led-label">OKTAL (basis 8)</span><span class="led-value">0</span></div>
+      <div class="led-line" id="tickHex"><span class="led-label">HEKSADESIMAL (basis 16)</span><span class="led-value">0</span></div>
+      <p class="ticker-caption">Angka ini berubah otomatis setiap beberapa detik — satu nilai, empat cara penulisan. Coba tebak polanya sebelum masuk ke materi.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="section-divider"></div></div>
+
+<!-- ================= TUJUAN PEMBELAJARAN ================= -->
+<section id="tujuan">
+  <div class="wrap">
+    <div class="eyebrow">Berkesadaran — sebelum mulai</div>
+    <h2>Tujuan Pembelajaran</h2>
+    <p class="lede">Setelah menyelesaikan seluruh aktivitas di halaman ini, kamu akan sadar sedang menuju target belajar berikut. Simpan tujuan ini di kepala — kita akan mengeceknya lagi di bagian Refleksi.</p>
+    <div class="goal-list">
+      <div class="goal"><div class="goal-ico">1</div><div><p>Menjelaskan pengertian dan fungsi sistem bilangan dalam sistem komputer dengan bahasa sendiri, minimal melalui satu contoh nyata.</p><small>Tercapai bila dapat dijawab lisan/tertulis dengan benar</small></div></div>
+      <div class="goal"><div class="goal-ico">2</div><div><p>Menyebutkan empat jenis sistem bilangan utama — desimal, biner, oktal, heksadesimal — beserta basis dan simbol angka masing-masing.</p><small>Diukur lewat kartu materi &amp; kuis soal 1–3</small></div></div>
+      <div class="goal"><div class="goal-ico">3</div><div><p>Mengubah bilangan desimal menjadi biner, oktal, atau heksadesimal dengan langkah pembagian bersusun yang benar, untuk minimal 4 dari 5 soal latihan.</p><small>Dilatih di Konverter Interaktif &amp; Latihan Terbimbing</small></div></div>
+      <div class="goal"><div class="goal-ico">4</div><div><p>Mengubah bilangan biner, oktal, atau heksadesimal kembali ke bentuk desimal secara mandiri dengan tingkat ketepatan minimal 80% pada Evaluasi Akhir.</p><small>Diukur lewat 10 soal Evaluasi Akhir</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MATERI (MEMAHAMI) ================= -->
+<section id="materi">
+  <div class="wrap">
+    <div class="eyebrow">Tahap 1 — Memahami</div>
+    <h2>Empat Bahasa Angka di Balik Layar</h2>
+    <p class="lede">Setiap sistem bilangan dibedakan oleh <b>basis</b>-nya — yaitu banyaknya simbol angka berbeda yang dipakai sebelum "naik kelas" ke digit berikutnya. Kenali dulu keempatnya.</p>
+
+    <div class="card-grid" style="margin-top:22px;">
+      <div class="base-card" style="--c:var(--dec)">
+        <span class="tag">Basis 10</span>
+        <h3>Desimal</h3>
+        <div class="sym">Simbol: 0 1 2 3 4 5 6 7 8 9</div>
+        <p>Sistem yang kita pakai sehari-hari — kemungkinan besar karena manusia punya 10 jari. Dipakai untuk menghitung uang, umur, dan nilai ulangan.</p>
+      </div>
+      <div class="base-card" style="--c:var(--bin)">
+        <span class="tag">Basis 2</span>
+        <h3>Biner</h3>
+        <div class="sym">Simbol: 0 1</div>
+        <p>Bahasa asli komputer. Komponen elektronik hanya mampu mengenali dua kondisi: ada arus (1) atau tidak ada arus (0) — persis seperti saklar lampu.</p>
+      </div>
+      <div class="base-card" style="--c:var(--oct)">
+        <span class="tag">Basis 8</span>
+        <h3>Oktal</h3>
+        <div class="sym">Simbol: 0 1 2 3 4 5 6 7</div>
+        <p>Dulu populer untuk meringkas kode biner pada sistem komputer lama, dan masih dipakai untuk mengatur hak akses berkas di sistem Linux/Unix.</p>
+      </div>
+      <div class="base-card" style="--c:var(--hex)">
+        <span class="tag">Basis 16</span>
+        <h3>Heksadesimal</h3>
+        <div class="sym">Simbol: 0–9, A B C D E F</div>
+        <p>Cara ringkas menuliskan biner dalam kelompok 4-bit. Dipakai untuk kode warna desain (misalnya #FF6FA0) dan alamat memori komputer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BYTE BOARD (signature) ================= -->
+<section id="byteboard">
+  <div class="wrap">
+    <div class="eyebrow">Eksplorasi langsung</div>
+    <h2>Papan Byte — Nyalakan Bitnya, Lihat Angkanya</h2>
+    <p class="lede">Setiap sakelar mewakili satu <b>bit</b> dengan nilai tempatnya sendiri (hasil pangkat dua). Nyalakan beberapa sakelar dan amati bagaimana nilai desimal, oktal, dan heksadesimalnya berubah seketika — inilah cara komputer "berhitung".</p>
+
+    <div class="panel byteboard">
+      <div class="byte-switches" id="byteSwitches" role="group" aria-label="Delapan sakelar bit, klik untuk menyalakan atau mematikan"></div>
+
+      <div class="readout-grid">
+        <div class="readout" id="roDec"><div class="lbl">Desimal</div><div class="num">0</div></div>
+        <div class="readout" id="roBin"><div class="lbl">Biner</div><div class="num">00000000</div></div>
+        <div class="readout" id="roOct"><div class="lbl">Oktal</div><div class="num">0</div></div>
+        <div class="readout" id="roHex"><div class="lbl">Heksadesimal</div><div class="num">0</div></div>
+      </div>
+      <p style="margin-top:16px; font-size:13px;">💡 Tantangan mandiri: coba nyalakan sakelar sehingga nilai desimalnya menjadi <b style="color:var(--text)">45</b>. Bit mana saja yang perlu menyala?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KONVERTER (MENGAPLIKASI) ================= -->
+<section id="konverter">
+  <div class="wrap">
+    <div class="eyebrow">Tahap 2 — Mengaplikasi</div>
+    <h2>Konverter Interaktif</h2>
+    <p class="lede">Masukkan sembarang bilangan desimal (0–255), lalu lihat proses pembagian bersusun yang mengubahnya menjadi biner, oktal, atau heksadesimal — lengkap dengan langkahnya.</p>
+
+    <div class="panel conv-grid">
+      <div>
+        <label class="field-label" for="convInput">Bilangan desimal</label>
+        <input type="number" id="convInput" min="0" max="255" value="58">
+        <input type="range" id="convSlider" min="0" max="255" value="58">
+        <div class="readout-grid" style="margin-top:20px; grid-template-columns:1fr;">
+          <div class="readout" id="cvBin"><div class="lbl">Biner</div><div class="num">00111010</div></div>
+          <div class="readout" id="cvOct"><div class="lbl">Oktal</div><div class="num">72</div></div>
+          <div class="readout" id="cvHex"><div class="lbl">Heksadesimal</div><div class="num">3A</div></div>
+        </div>
+      </div>
+
+      <div class="stepwrap">
+        <span class="field-label">Lihat proses pembagian bersusun</span>
+        <div class="steps-tabs">
+          <button class="tab active" data-base="2">Ke Biner</button>
+          <button class="tab" data-base="8">Ke Oktal</button>
+          <button class="tab" data-base="16">Ke Heksadesimal</button>
+        </div>
+        <div id="stepsHost"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LATIHAN TERBIMBING ================= -->
+<section id="latihan">
+  <div class="wrap">
+    <div class="eyebrow">Latihan terbimbing</div>
+    <h2>Sekarang Coba Arah Sebaliknya</h2>
+    <p class="lede">Mengubah biner/oktal/heksadesimal kembali ke desimal memakai <b>nilai tempat</b>: kalikan tiap digit dengan basis pangkat posisinya, lalu jumlahkan. Kerjakan dulu di kepala atau di kertas, baru buka kuncinya.</p>
+
+    <div class="guide-item">
+      <div class="q">Bilangan biner 1011 = … desimal?</div>
+      <p style="margin:0; font-size:13.5px;">Petunjuk: urutkan nilai tempat dari kanan → 1, 2, 4, 8.</p>
+      <button class="btn btn-ghost btn-sm hint-btn" data-target="hint1">Tampilkan Kunci</button>
+      <div class="hint-box" id="hint1">(1×8) + (0×4) + (1×2) + (1×1) = 8 + 0 + 2 + 1 = <b>11</b></div>
+    </div>
+    <div class="guide-item">
+      <div class="q">Bilangan oktal 27 = … desimal?</div>
+      <p style="margin:0; font-size:13.5px;">Petunjuk: nilai tempat basis 8 → 8¹ dan 8⁰.</p>
+      <button class="btn btn-ghost btn-sm hint-btn" data-target="hint2">Tampilkan Kunci</button>
+      <div class="hint-box" id="hint2">(2×8) + (7×1) = 16 + 7 = <b>23</b></div>
+    </div>
+    <div class="guide-item">
+      <div class="q">Bilangan heksadesimal 2F = … desimal?</div>
+      <p style="margin:0; font-size:13.5px;">Petunjuk: huruf F pada heksadesimal bernilai 15.</p>
+      <button class="btn btn-ghost btn-sm hint-btn" data-target="hint3">Tampilkan Kunci</button>
+      <div class="hint-box" id="hint3">(2×16) + (15×1) = 32 + 15 = <b>47</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GAME (Misi Konversi) ================= -->
+<section id="game">
+  <div class="wrap">
+    <div class="eyebrow">Tahap 2 — Mengaplikasi · Game Edukasi</div>
+    <h2>Misi Konversi: 8 Ronde Melawan Waktu</h2>
+    <p class="lede">Sistem akan menampilkan sebuah nilai dalam satu basis — tugasmu memilih nilai yang sama persis dalam basis lain, sebelum waktu habis. Semakin cepat dan semakin panjang rentetan benarmu (streak), semakin tinggi skormu. Cocok dimainkan berpasangan secara bergantian dengan teman sebangku.</p>
+
+    <div class="game-shell">
+      <div class="game-top">
+        <div class="game-stats">
+          <span>Ronde <b id="gRound">0</b>/8</span>
+          <span>Skor <b id="gScore">0</b></span>
+          <span>Streak <b id="gStreak">0</b></span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="gRestart" style="display:none;">Ulangi</button>
+      </div>
+      <div class="timerbar-track"><div class="timerbar-fill" id="gTimerBar"></div></div>
+      <div class="game-body" id="gameBody">
+        <div class="game-start">
+          <h3>Siap memulai misi?</h3>
+          <p class="lede" style="margin:0 auto 18px;">8 ronde · 15 detik per ronde · +10 poin tiap jawaban benar + bonus streak.</p>
+          <button class="btn btn-primary" id="gStart">▶ Mulai Misi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVALUASI (KUIS 10 SOAL) ================= -->
+<section id="evaluasi">
+  <div class="wrap">
+    <div class="eyebrow">Tahap 3 — Evaluasi</div>
+    <h2>Evaluasi Akhir · 10 Soal</h2>
+    <p class="lede">Kerjakan seluruh soal, lalu tekan <b>Periksa Jawaban</b> di bagian bawah. Setiap soal langsung diberi penjelasan singkat setelah diperiksa.</p>
+
+    <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgress"></div></div>
+    <form id="quizForm"></form>
+    <div style="text-align:center; margin-top:8px;">
+      <button class="btn btn-primary" id="quizSubmit" type="button">Periksa Jawaban</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="quiz-score" id="quizScoreText">0/10</div>
+      <p id="quizFeedback" style="margin-top:6px;"></p>
+      <button class="btn btn-ghost btn-sm" id="quizRetry">Coba Lagi</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFLEKSI ================= -->
+<section id="refleksi">
+  <div class="wrap">
+    <div class="eyebrow">Tahap 3 — Merefleksi</div>
+    <h2>Jurnal Refleksi Belajar</h2>
+    <p class="lede">Tak ada jawaban salah di bagian ini — jujur pada dirimu sendiri adalah kuncinya. Refleksi ini bisa jadi bahan diskusi bersama teman sebangku atau orang tua di rumah.</p>
+
+    <div class="reflect-grid">
+      <div class="panel">
+        <h3>Nilai Diri (Self-Assessment)</h3>
+        <div class="slider-row">
+          <div class="top"><span>Pemahaman konsep sistem bilangan</span><b id="s1v">3</b></div>
+          <input type="range" class="mini" min="1" max="5" value="3" id="s1">
+        </div>
+        <div class="slider-row">
+          <div class="top"><span>Kepercayaan diri mengonversi desimal → basis lain</span><b id="s2v">3</b></div>
+          <input type="range" class="mini" min="1" max="5" value="3" id="s2">
+        </div>
+        <div class="slider-row">
+          <div class="top"><span>Kepercayaan diri mengonversi basis lain → desimal</span><b id="s3v">3</b></div>
+          <input type="range" class="mini" min="1" max="5" value="3" id="s3">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Refleksi Tertulis</h3>
+        <label class="field-label" for="r1">Bagian paling menarik hari ini</label>
+        <textarea id="r1" placeholder="Tuliskan pendapatmu di sini..."></textarea>
+        <label class="field-label" for="r2">Bagian yang masih terasa sulit, dan rencana untuk mengatasinya</label>
+        <textarea id="r2" placeholder="Tuliskan pendapatmu di sini..."></textarea>
+        <button class="btn btn-ghost btn-sm" id="saveReflect">Simpan Refleksi</button>
+        <p class="save-note" id="saveNote">Tersimpan untuk sesi ini — ceritakan juga ke gurumu, Bu Dewi, ya!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KESIMPULAN ================= -->
+<section id="kesimpulan">
+  <div class="wrap">
+    <div class="eyebrow">Penutup</div>
+    <h2>Kesimpulan &amp; Peta Konsep</h2>
+    <div class="sum-grid">
+      <div>
+        <ul class="sum-list">
+          <li>Sistem bilangan adalah cara menuliskan nilai menggunakan sekumpulan simbol dan basis tertentu; komputer memakainya untuk merepresentasikan data secara elektronik.</li>
+          <li>Empat sistem utama: <b style="color:var(--dec)">desimal</b> (basis 10), <b style="color:var(--bin)">biner</b> (basis 2), <b style="color:var(--oct)">oktal</b> (basis 8), dan <b style="color:var(--hex)">heksadesimal</b> (basis 16).</li>
+          <li>Konversi desimal → basis lain memakai teknik pembagian bersusun dan mencatat sisa baginya dari bawah ke atas.</li>
+          <li>Konversi basis lain → desimal memakai penjumlahan digit dikalikan nilai tempat (pangkat basis).</li>
+          <li>Biner adalah dasar dari segalanya — oktal dan heksadesimal sebenarnya hanya cara meringkas kelompok bit biner.</li>
+        </ul>
+        <div class="next-card">
+          <div>
+            <div class="t">Materi selanjutnya</div>
+            <h3>Representasi Data: ASCII &amp; Kode Warna Digital</h3>
+            <p style="margin:2px 0 0; font-size:13px;">Menerapkan sistem bilangan untuk memahami bagaimana huruf dan warna disimpan komputer.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="nextMateri">Segera Hadir</button>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <svg viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta konsep: Sistem Bilangan sebagai pusat, bercabang ke Desimal, Biner, Oktal, dan Heksadesimal, dengan panah konversi dua arah">
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5C6890"/></marker>
+          </defs>
+          <line x1="230" y1="180" x2="120" y2="70" stroke="#5C6890" stroke-width="1.4" marker-end="url(#arrow)"/>
+          <line x1="230" y1="180" x2="340" y2="70" stroke="#5C6890" stroke-width="1.4" marker-end="url(#arrow)"/>
+          <line x1="230" y1="180" x2="120" y2="290" stroke="#5C6890" stroke-width="1.4" marker-end="url(#arrow)"/>
+          <line x1="230" y1="180" x2="340" y2="290" stroke="#5C6890" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+          <circle cx="230" cy="180" r="52" fill="#171F33" stroke="#8C9AC1" stroke-width="1.4"/>
+          <text x="230" y="176" text-anchor="middle" fill="#EAF0FB" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Sistem</text>
+          <text x="230" y="192" text-anchor="middle" fill="#EAF0FB" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Bilangan</text>
+
+          <circle cx="110" cy="60" r="42" fill="#171F33" stroke="#FFB454" stroke-width="1.6"/>
+          <text x="110" y="56" text-anchor="middle" fill="#FFB454" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Desimal</text>
+          <text x="110" y="70" text-anchor="middle" fill="#8C9AC1" font-family="JetBrains Mono, monospace" font-size="10">basis 10</text>
+
+          <circle cx="350" cy="60" r="42" fill="#171F33" stroke="#34E7C7" stroke-width="1.6"/>
+          <text x="350" y="56" text-anchor="middle" fill="#34E7C7" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Biner</text>
+          <text x="350" y="70" text-anchor="middle" fill="#8C9AC1" font-family="JetBrains Mono, monospace" font-size="10">basis 2</text>
+
+          <circle cx="110" cy="300" r="42" fill="#171F33" stroke="#B48CFF" stroke-width="1.6"/>
+          <text x="110" y="296" text-anchor="middle" fill="#B48CFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Oktal</text>
+          <text x="110" y="310" text-anchor="middle" fill="#8C9AC1" font-family="JetBrains Mono, monospace" font-size="10">basis 8</text>
+
+          <circle cx="350" cy="300" r="42" fill="#171F33" stroke="#FF6FA0" stroke-width="1.6"/>
+          <text x="350" y="292" text-anchor="middle" fill="#FF6FA0" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Heksa-</text>
+          <text x="350" y="306" text-anchor="middle" fill="#FF6FA0" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">desimal</text>
+          <text x="350" y="320" text-anchor="middle" fill="#8C9AC1" font-family="JetBrains Mono, monospace" font-size="10">basis 16</text>
+        </svg>
+        <p style="font-size:12px; text-align:center; margin-top:8px;">Semua panah bermakna dua arah: setiap sistem bisa saling dikonversi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-col">
+      <b>Misi Konversi — Sistem Bilangan</b>
+      <small>Media Pembelajaran Interaktif · Mata Pelajaran Informatika · Materi Sistem Bilangan (Biner, Desimal, Oktal, Heksadesimal)</small>
+    </div>
+    <div class="foot-col">
+      <small><b>Guru Pengampu:</b> Dewi Kusumaningrum, S.Si</small>
+      <small><b>Sekolah:</b> SMP Negeri 1 Dlingo</small>
+      <small><b>Kelas / Semester:</b> VIII / Ganjil — Tahun Pelajaran 2026/2027</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ Utility ============ */
+  function toBin8(n){ return n.toString(2).padStart(8,'0'); }
+  function toOct(n){ return n.toString(8); }
+  function toHex(n){ return n.toString(16).toUpperCase(); }
+  function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+  /* ============ Hero LED ticker ============ */
+  var tickVal = 42;
+  function paintTicker(){
+    document.querySelector('#tickDec .led-value').textContent = tickVal;
+    document.querySelector('#tickBin .led-value').textContent = toBin8(tickVal);
+    document.querySelector('#tickOct .led-value').textContent = toOct(tickVal);
+    document.querySelector('#tickHex .led-value').textContent = toHex(tickVal);
+  }
+  paintTicker();
+  setInterval(function(){
+    tickVal = randInt(1,254);
+    paintTicker();
+  }, 3200);
+
+  /* ============ Byte Board ============ */
+  var placeValues = [128,64,32,16,8,4,2,1];
+  var boardHost = document.getElementById('byteSwitches');
+  placeValues.forEach(function(v){
+    var d = document.createElement('div');
+    d.className = 'bit';
+    d.setAttribute('role','switch');
+    d.setAttribute('aria-checked','false');
+    d.tabIndex = 0;
+    d.dataset.value = v;
+    d.innerHTML = '<div class="place">2^'+Math.log2(v)+'</div><div class="lamp">0</div><div class="val">'+v+'</div>';
+    d.addEventListener('click', function(){ toggleBit(d); });
+    d.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleBit(d); } });
+    boardHost.appendChild(d);
+  });
+  function toggleBit(d){
+    var on = d.classList.toggle('on');
+    d.setAttribute('aria-checked', on ? 'true':'false');
+    d.querySelector('.lamp').textContent = on ? '1':'0';
+    updateBoard();
+  }
+  function updateBoard(){
+    var total = 0;
+    boardHost.querySelectorAll('.bit').forEach(function(b){
+      if(b.classList.contains('on')) total += parseInt(b.dataset.value,10);
+    });
+    document.querySelector('#roDec .num').textContent = total;
+    document.querySelector('#roBin .num').textContent = toBin8(total);
+    document.querySelector('#roOct .num').textContent = toOct(total);
+    document.querySelector('#roHex .num').textContent = total===0 ? '0' : toHex(total);
+  }
+  updateBoard();
+
+  /* ============ Konverter Interaktif ============ */
+  var convInput = document.getElementById('convInput');
+  var convSlider = document.getElementById('convSlider');
+  var currentBase = 2;
+
+  function paintConverter(){
+    var n = Math.max(0, Math.min(255, parseInt(convInput.value||0,10)));
+    document.querySelector('#cvBin .num').textContent = toBin8(n);
+    document.querySelector('#cvOct .num').textContent = toOct(n);
+    document.querySelector('#cvHex .num').textContent = n===0 ? '0' : toHex(n);
+    renderSteps(n, currentBase);
+  }
+  convInput.addEventListener('input', function(){ convSlider.value = convInput.value; paintConverter(); });
+  convSlider.addEventListener('input', function(){ convInput.value = convSlider.value; paintConverter(); });
+
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      currentBase = parseInt(t.dataset.base,10);
+      paintConverter();
+    });
+  });
+
+  function digitChar(v){ return v < 10 ? String(v) : String.fromCharCode(55+v); } // 10->A
+  function renderSteps(n, base){
+    var host = document.getElementById('stepsHost');
+    host.innerHTML = '';
+    if(n === 0){
+      host.innerHTML = '<div class="step-result">0 dibagi berapa pun hasilnya 0. Nilainya tetap <b>0</b>.</div>';
+      return;
+    }
+    var num = n, rows = [], remainders = [];
+    while(num > 0){
+      var q = Math.floor(num/base), r = num % base;
+      rows.push({dividend:num, divisor:base, quotient:q, remainder:r});
+      remainders.push(digitChar(r));
+      num = q;
+    }
+    rows.forEach(function(row){
+      var el = document.createElement('div');
+      el.className = 'step-row';
+      el.innerHTML = '<span>'+row.dividend+' ÷ '+row.divisor+'</span><b>hasil '+row.quotient+'</b><span>sisa</span><b>'+digitChar(row.remainder)+'</b>';
+      host.appendChild(el);
+    });
+    var result = remainders.reverse().join('');
+    var baseName = base===2 ? 'biner' : (base===8 ? 'oktal' : 'heksadesimal');
+    var res = document.createElement('div');
+    res.className = 'step-result';
+    res.innerHTML = 'Baca sisa bagi dari bawah ke atas → <b>'+n+'</b> (desimal) = <b>'+result+'</b> ('+baseName+')';
+    host.appendChild(res);
+  }
+  paintConverter();
+
+  /* ============ Latihan Terbimbing (hint reveal) ============ */
+  document.querySelectorAll('.hint-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById(btn.dataset.target);
+      var showing = box.classList.toggle('show');
+      btn.textContent = showing ? 'Sembunyikan Kunci' : 'Tampilkan Kunci';
+    });
+  });
+
+  /* ============ Game: Misi Konversi ============ */
+  var GAME_ROUNDS = 8;
+  var ROUND_SECONDS = 15;
+  var baseNames = {10:'Desimal', 2:'Biner', 8:'Oktal', 16:'Heksadesimal'};
+  var bases = [10,2,8,16];
+
+  var gState = { round:0, score:0, streak:0, timer:null, timeLeft:ROUND_SECONDS, answered:false };
+
+  var gRoundEl = document.getElementById('gRound');
+  var gScoreEl = document.getElementById('gScore');
+  var gStreakEl = document.getElementById('gStreak');
+  var gTimerBar = document.getElementById('gTimerBar');
+  var gameBody = document.getElementById('gameBody');
+  var gStart = document.getElementById('gStart');
+  var gRestart = document.getElementById('gRestart');
+
+  function toBaseStr(n, base){
+    if(base===10) return String(n);
+    if(base===2) return n.toString(2);
+    if(base===8) return n.toString(8);
+    return n.toString(16).toUpperCase();
+  }
+
+  gStart.addEventListener('click', startGame);
+  gRestart.addEventListener('click', startGame);
+
+  function startGame(){
+    gState = { round:0, score:0, streak:0, timer:null, timeLeft:ROUND_SECONDS, answered:false };
+    gScoreEl.textContent = 0; gStreakEl.textContent = 0; gRoundEl.textContent = 0;
+    gRestart.style.display = 'none';
+    nextRound();
+  }
+
+  function nextRound(){
+    clearInterval(gState.timer);
+    gState.round++;
+    gRoundEl.textContent = gState.round;
+    if(gState.round > GAME_ROUNDS){ finishGame(); return; }
+
+    var value = randInt(2, 200);
+    var srcBase = bases[randInt(0,3)];
+    var tgtBase = bases[randInt(0,3)];
+    while(tgtBase === srcBase){ tgtBase = bases[randInt(0,3)]; }
+
+    var questionStr = toBaseStr(value, srcBase);
+    var correctStr = toBaseStr(value, tgtBase);
+
+    var distractors = new Set();
+    while(distractors.size < 3){
+      var fake = value + randInt(-20,20);
+      if(fake <= 0 || fake === value) continue;
+      var fs = toBaseStr(fake, tgtBase);
+      if(fs !== correctStr) distractors.add(fs);
+    }
+    var options = Array.from(distractors);
+    options.push(correctStr);
+    options.sort(function(){ return Math.random()-0.5; });
+
+    gState.answered = false;
+    gState.timeLeft = ROUND_SECONDS;
+    gTimerBar.style.width = '100%';
+
+    gameBody.innerHTML =
+      '<div class="game-question">' +
+        '<div class="label">'+baseNames[srcBase]+' → ubah ke '+baseNames[tgtBase]+'</div>' +
+        '<div class="value">'+questionStr+'</div>' +
+        '<div class="ask">Pilih nilai yang setara dalam sistem '+baseNames[tgtBase]+':</div>' +
+      '</div>' +
+      '<div class="opt-grid" id="optGrid"></div>' +
+      '<div class="game-feedback" id="gFeedback" aria-live="polite"></div>';
+
+    var grid = document.getElementById('optGrid');
+    options.forEach(function(opt){
+      var b = document.createElement('button');
+      b.className = 'opt'; b.textContent = opt;
+      b.addEventListener('click', function(){ answerRound(b, opt, correctStr); });
+      grid.appendChild(b);
+    });
+
+    gState.timer = setInterval(function(){
+      gState.timeLeft -= 0.2;
+      gTimerBar.style.width = Math.max(0,(gState.timeLeft/ROUND_SECONDS*100)) + '%';
+      if(gState.timeLeft <= 0){
+        clearInterval(gState.timer);
+        answerRound(null, null, correctStr);
+      }
+    }, 200);
+  }
+
+  function answerRound(btnEl, chosen, correctStr){
+    if(gState.answered) return;
+    gState.answered = true;
+    clearInterval(gState.timer);
+    var fb = document.getElementById('gFeedback');
+    document.querySelectorAll('#optGrid .opt').forEach(function(b){
+      b.disabled = true;
+      if(b.textContent === correctStr) b.classList.add('correct');
+      else if(b === btnEl) b.classList.add('wrong');
+    });
+    if(chosen === correctStr){
+      gState.streak++;
+      var bonus = Math.min(gState.streak*2, 10);
+      gState.score += 10 + bonus;
+      fb.textContent = '✓ Tepat! +'+(10+bonus)+' poin (streak '+gState.streak+')';
+      fb.style.color = 'var(--ok)';
+    } else {
+      gState.streak = 0;
+      fb.textContent = chosen ? '✗ Belum tepat. Jawaban benar: '+correctStr : '⏱ Waktu habis. Jawaban benar: '+correctStr;
+      fb.style.color = 'var(--bad)';
+    }
+    gScoreEl.textContent = gState.score;
+    gStreakEl.textContent = gState.streak;
+    setTimeout(nextRound, 1400);
+  }
+
+  function finishGame(){
+    clearInterval(gState.timer);
+    var pct = gState.score / (GAME_ROUNDS*20);
+    var starCount = pct >= 0.8 ? 3 : (pct >= 0.5 ? 2 : 1);
+    var stars = '★★★☆☆☆'.slice(3-starCount,6-starCount).padEnd(0); // fallback not used
+    var starsStr = '★'.repeat(starCount) + '☆'.repeat(3-starCount);
+    gameBody.innerHTML =
+      '<div class="game-over">' +
+        '<div class="starcount">'+gState.score+'</div>' +
+        '<div style="color:var(--text-faint); font-family:var(--mono); font-size:12px;">TOTAL POIN</div>' +
+        '<div class="stars">'+starsStr+'</div>' +
+        '<p>'+(starCount===3 ? 'Luar biasa! Kamu sudah lihai berpindah antarbasis bilangan.' : starCount===2 ? 'Bagus! Sedikit lagi latihan agar makin cepat.' : 'Terus berlatih di Konverter Interaktif ya, kamu pasti bisa!') +'</p>' +
+      '</div>';
+    gRestart.style.display = 'inline-flex';
+    gTimerBar.style.width = '0%';
+  }
+
+  /* ============ Evaluasi: 10 soal ============ */
+  var quizData = [
+    { q:"Sistem bilangan yang hanya menggunakan angka 0 dan 1 disebut...", opts:["Desimal","Biner","Oktal","Heksadesimal"], correct:1, expl:"Biner hanya memiliki dua simbol angka, yaitu 0 dan 1, sesuai basis 2." },
+    { q:"Basis yang digunakan oleh sistem bilangan oktal adalah...", opts:["2","8","10","16"], correct:1, expl:"Oktal artinya delapan — sistem ini memakai basis 8 dengan simbol 0 sampai 7." },
+    { q:"Simbol angka yang digunakan dalam sistem heksadesimal adalah...", opts:["0–9 saja","0–1 saja","0–9 dan A–F","0–7 saja"], correct:2, expl:"Heksadesimal berbasis 16 sehingga butuh 16 simbol: 0–9 lalu dilanjut huruf A–F (10–15)." },
+    { q:"Alasan utama komputer menggunakan sistem bilangan biner adalah...", opts:["Lebih mudah dihitung manusia","Komponen elektroniknya hanya mengenal dua kondisi (menyala/mati)","Angka binernya lebih pendek dari desimal","Karena sudah menjadi standar dunia sejak dulu"], correct:1, expl:"Komponen elektronik komputer bekerja dengan dua kondisi arus listrik: ada (1) dan tidak ada (0)." },
+    { q:"Hasil konversi bilangan desimal 22 ke biner adalah...", opts:["10101","10110","11010","10011"], correct:1, expl:"22 = 16+4+2, sehingga posisi bit 16, 4, dan 2 bernilai 1 → 10110." },
+    { q:"Hasil konversi bilangan desimal 50 ke oktal adalah...", opts:["62","72","61","52"], correct:0, expl:"50 ÷ 8 = 6 sisa 2, lalu 6 ÷ 8 = 0 sisa 6. Dibaca dari bawah: 62." },
+    { q:"Hasil konversi bilangan desimal 58 ke heksadesimal adalah...", opts:["2E","3A","3B","4A"], correct:1, expl:"58 = (3×16) + 10, dan 10 dalam heksadesimal ditulis A, sehingga hasilnya 3A." },
+    { q:"Nilai desimal dari bilangan biner 1101 adalah...", opts:["11","12","13","14"], correct:2, expl:"(1×8)+(1×4)+(0×2)+(1×1) = 8+4+0+1 = 13." },
+    { q:"Nilai desimal dari bilangan oktal 27 adalah...", opts:["21","23","25","27"], correct:1, expl:"(2×8)+(7×1) = 16+7 = 23." },
+    { q:"Nilai desimal dari bilangan heksadesimal 2F adalah...", opts:["45","46","47","48"], correct:2, expl:"Huruf F bernilai 15, sehingga (2×16)+(15×1) = 32+15 = 47." }
+  ];
+
+  var quizForm = document.getElementById('quizForm');
+  quizData.forEach(function(item, idx){
+    var card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.correct = item.correct;
+    var optsHtml = item.opts.map(function(opt,oi){
+      return '<label class="qopt"><input type="radio" name="q'+idx+'" value="'+oi+'"> '+opt+'</label>';
+    }).join('');
+    card.innerHTML =
+      '<div class="qnum">Soal '+(idx+1)+' / 10</div>' +
+      '<div class="qtext">'+item.q+'</div>' +
+      optsHtml +
+      '<div class="qexpl">'+item.expl+'</div>';
+    quizForm.appendChild(card);
+  });
+
+  quizForm.addEventListener('change', updateQuizProgress);
+  function updateQuizProgress(){
+    var answered = quizForm.querySelectorAll('input[type=radio]:checked').length;
+    document.getElementById('quizProgress').style.width = (answered/10*100)+'%';
+  }
+
+  document.getElementById('quizSubmit').addEventListener('click', function(){
+    var cards = quizForm.querySelectorAll('.qcard');
+    var score = 0;
+    var unanswered = 0;
+    cards.forEach(function(card, idx){
+      var checked = card.querySelector('input[type=radio]:checked');
+      card.classList.add('answered');
+      if(!checked){ unanswered++; card.classList.add('wrong'); return; }
+      var val = parseInt(checked.value,10);
+      var correct = parseInt(card.dataset.correct,10);
+      if(val === correct){ score++; card.classList.add('correct'); card.classList.remove('wrong'); }
+      else{ card.classList.add('wrong'); }
+    });
+    var resultBox = document.getElementById('quizResult');
+    resultBox.classList.add('show');
+    document.getElementById('quizScoreText').textContent = score+'/10';
+    var msg = '';
+    if(unanswered>0) msg = 'Masih ada '+unanswered+' soal yang belum dijawab. ';
+    if(score>=9) msg += 'Luar biasa! Pemahamanmu tentang sistem bilangan sudah sangat kuat.';
+    else if(score>=7) msg += 'Bagus! Sedikit lagi menuju penguasaan penuh.';
+    else if(score>=5) msg += 'Cukup baik — coba pelajari lagi bagian konversi yang masih meleset.';
+    else msg += 'Yuk pelajari ulang bagian Materi dan Konverter Interaktif, lalu coba lagi.';
+    document.getElementById('quizFeedback').textContent = msg;
+    resultBox.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  document.getElementById('quizRetry').addEventListener('click', function(){
+    quizForm.querySelectorAll('input[type=radio]').forEach(function(r){ r.checked = false; });
+    quizForm.querySelectorAll('.qcard').forEach(function(c){ c.classList.remove('answered','correct','wrong'); });
+    document.getElementById('quizResult').classList.remove('show');
+    document.getElementById('quizProgress').style.width = '0%';
+    quizForm.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* ============ Refleksi ============ */
+  ['s1','s2','s3'].forEach(function(id){
+    var slider = document.getElementById(id);
+    var out = document.getElementById(id+'v');
+    slider.addEventListener('input', function(){ out.textContent = slider.value; });
+  });
+  document.getElementById('saveReflect').addEventListener('click', function(){
+    var note = document.getElementById('saveNote');
+    note.classList.add('show');
+  });
+
+  /* ============ Kesimpulan: next material ============ */
+  document.getElementById('nextMateri').addEventListener('click', function(){
+    this.textContent = 'Segera Hadir 👀';
+  });
+
+})();
+</script>
+</body>
+</html>
